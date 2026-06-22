@@ -1,0 +1,15 @@
+# Inherit base
+-r requirements.txt
+
+# Linting & formatting
+ruff>=0.4.0
+black>=24.0
+mypy>=1.8
+
+# Notebook utilities
+nbqa>=1.7
+nbstripout>=0.7
+
+# Documentation
+mkdocs>=1.5
+mkdocs-material>=9.5

@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graphrag-from-scratch"
+version = "0.1.0"
+description = "A hand-built hybrid Retrieval-Augmented Generation pipeline with a knowledge graph, over StackOverflow Python — built on free-tier Kaggle."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Tanmay", email = "tanmay0483@example.com" },
+]
+keywords = ["rag", "graphrag", "retrieval", "bm25", "kaggle", "nlp", "knowledge-graph"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24,<2.0",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "torch>=2.0",
+    "transformers>=4.40",
+    "sentence-transformers>=2.7",
+    "accelerate>=0.27",
+    "pyarrow>=14.0",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.4.0",
+    "black>=24.0",
+    "mypy>=1.8",
+]
+notebooks = [
+    "jupyterlab>=4.0",
+    "matplotlib>=3.7",
+    "ipywidgets>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/graphrag-from-scratch"
+Documentation = "https://github.com/yourusername/graphrag-from-scratch#readme"
+Repository = "https://github.com/yourusername/graphrag-from-scratch"
+Issues = "https://github.com/yourusername/graphrag-from-scratch/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N"]
+ignore = ["E501"]  # let formatter handle line length
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["src/graphrag"]
+omit = ["*/tests/*"]

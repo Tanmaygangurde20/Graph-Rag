@@ -1,0 +1,59 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+      fail-fast: false
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install lightweight dependencies
+        # CI only runs the algorithmic tests (tokenizer, html_splitter, bm25,
+        # rrf, entity_extraction). These do NOT need torch/transformers, so
+        # we skip the heavy ML stack to keep CI fast.
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pandas pytest pytest-cov tqdm
+
+      - name: Install package in editable mode
+        run: pip install -e . --no-deps
+
+      - name: Run tests
+        run: pytest tests/ -v --cov=src/graphrag --cov-report=term-missing
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install lint tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff black
+
+      - name: Ruff lint
+        run: ruff check src/ tests/
+
+      - name: Black format check
+        run: black --check src/ tests/
