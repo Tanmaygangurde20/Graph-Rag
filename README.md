@@ -29,7 +29,7 @@
 
 ## What This Project Is
 
-This is an **end-to-end implementation** of GraphRAG — Retrieval-Augmented Generation augmented with a knowledge graph — built **from scratch in Python and NumPy**, designed to run entirely on the **Kaggle free tier** (no paid APIs, no leased GPUs, no external services).
+This is an **end-to-end implementation** of GraphRAG — Retrieval-Augmented Generation augmented with a knowledge graph — built **from scratch in Python and NumPy**, designed to run entirely on the **Kaggle free tier**.
 
 Every algorithmic component below the deep-learning runtime layer is implemented by hand:
 
